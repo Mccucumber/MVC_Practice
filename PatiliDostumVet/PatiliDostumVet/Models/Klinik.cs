@@ -16,7 +16,7 @@ public class Klinik
     public string Adres { get; set; }
 
     [Required(ErrorMessage = "Telefon boş olamaz")]
-    [StringLength(20, ErrorMessage = "Telefon en fazla 20 karakter olabilir")]
+    [RegularExpression(@"^(0[0-9]{10}|[1-9][0-9]{9})$", ErrorMessage = "Telefon sadece rakam olmalı (0 ile 11, 0 olmadan 10 hane).")]
     public string Telefon { get; set; }
 
     public ICollection<KlinikCalismaSaati> CalismaSaatleri { get; set; } = new List<KlinikCalismaSaati>();

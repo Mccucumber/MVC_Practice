@@ -21,7 +21,7 @@
             </div>
             <div class="mb-3">
                 <label asp-for="Telefon" class="form-label"></label>
-                <input asp-for="Telefon" class="form-control" />
+                <input asp-for="Telefon" class="form-control" maxlength="11" inputmode="numeric"/>
                 <span asp-validation-for="Telefon" class="text-danger"></span>
             </div>
             <div class="mb-3">

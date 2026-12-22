@@ -16,6 +16,7 @@ namespace PatiliDostumVet.Models
 
         [Phone(ErrorMessage = "Geçerli bir telefon gir.")]
         [Display(Name = "Telefon")]
+        [RegularExpression(@"^(0[0-9]{10}|[1-9][0-9]{9})$", ErrorMessage = "Telefon sadece rakam olmalı (0 ile 11, 0 olmadan 10 hane).")]
         public string Telefon { get; set; }
 
         [Required(ErrorMessage = "Şifre zorunlu.")]

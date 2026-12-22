@@ -11,7 +11,7 @@
     <label asp-for="Adres" class="form-label"></label>
     <textarea asp-for="Adres" class="form-control mb-3"></textarea>
     <label asp-for="Telefon" class="form-label"></label>
-    <input asp-for="Telefon" class="form-control mb-3" />
+    <input asp-for="Telefon" class="form-control maxlength=" 11" inputmode="numeric" mb-3" />
     <button type="submit" class="btn btn-primary">Kaydet</button>
     <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
 </form>
