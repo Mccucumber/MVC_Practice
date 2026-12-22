@@ -26,7 +26,7 @@
                         @* Linkler sayfalar eklendikçe buraya gelecek *@
                         @if (User.IsInRole("Admin"))
                         {
-                            <li class="nav-item"><span class="nav-link disabled">Yönetim Paneli</span></li>
+                            <li class="nav-item"><a class="nav-link" asp-area="Admin" asp-controller="Uzmanlik" asp-action="Index">Uzmanlıklar</a></li>
                         }
                         @if (User.IsInRole("Veteriner"))
                         {
