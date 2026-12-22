@@ -1,0 +1,61 @@
+﻿@model Veteriner
+@{
+    ViewData["Title"] = "Müsaitlik Saatleri";
+    var tr = System.Globalization.CultureInfo.GetCultureInfo("tr-TR");
+    // Pazartesiden baslasin
+    DayOfWeek[] haftaninGunleri = { DayOfWeek.Monday, DayOfWeek.Tuesday, DayOfWeek.Wednesday, DayOfWeek.Thursday, DayOfWeek.Friday, DayOfWeek.Saturday, DayOfWeek.Sunday };
+}
+
+<h2>@Model.AdSoyad - Müsaitlik Saatleri</h2>
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+<div id="uyari" class="alert alert-danger d-none">Başlangıç saati bitiş saatinden önce olmalı.</div>
+
+<form id="musaitlikForm" asp-action="Musaitlik" asp-route-id="@Model.Id" method="post">
+    <table class="table">
+        <thead>
+            <tr><th>Gün</th><th>Müsait</th><th>Başlangıç</th><th>Bitiş</th></tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < haftaninGunleri.Length; i++)
+            {
+                var gun = haftaninGunleri[i];
+                var kayit = Model.Musaitlikler.FirstOrDefault(m => m.Gun == gun);
+                var baslangic = kayit == null ? new TimeSpan(9, 0, 0) : kayit.Baslangic;
+                var bitis = kayit == null ? new TimeSpan(17, 0, 0) : kayit.Bitis;
+                <tr>
+                    <td>
+                        @tr.DateTimeFormat.GetDayName(gun)
+                        <input type="hidden" name="gunler[@i].Gun" value="@gun" />
+                    </td>
+                    <td><input type="checkbox" name="secilenGunler" value="@gun" checked="@(kayit != null)" class="form-check-input" /></td>
+                    <td><input type="time" name="gunler[@i].Baslangic" value="@baslangic.ToString(@"hh\:mm")" class="form-control baslangic" required /></td>
+                    <td><input type="time" name="gunler[@i].Bitis" value="@bitis.ToString(@"hh\:mm")" class="form-control bitis" required /></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+    <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+</form>
+
+@section Scripts {
+    <script>
+        // Secili gunlerde baslangic bitisten once mi diye bakar
+        $("#musaitlikForm").on("submit", function (e) {
+            var hata = false;
+            $(this).find("tbody tr").each(function () {
+                var secili = $(this).find("input[type=checkbox]").is(":checked");
+                if (secili && $(this).find(".baslangic").val() >= $(this).find(".bitis").val()) {
+                    hata = true;
+                }
+            });
+            $("#uyari").toggleClass("d-none", !hata);
+            if (hata) {
+                e.preventDefault();
+            }
+        });
+    </script>
+}

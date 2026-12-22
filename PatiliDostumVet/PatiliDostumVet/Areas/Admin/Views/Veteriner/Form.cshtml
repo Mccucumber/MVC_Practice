@@ -10,6 +10,7 @@
     <input asp-for="AdSoyad" class="form-control mb-3" />
     @if (Model.Id == 0)
     {
+        <div class="alert alert-info">E-posta zaten kayıtlıysa o hesaba veteriner rolü eklenir, şifresi değişmez (şifreyi boş bırakabilirsin).</div>
         <label class="form-label">E-posta</label>
         <input asp-for="Eposta" class="form-control mb-3" />
         <label class="form-label">Şifre</label>
