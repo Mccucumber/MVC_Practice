@@ -2,6 +2,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PatiliDostumVet.Data;
 using PatiliDostumVet.Models;
+// Ondalik sayilar her bilgisayarda nokta ile calissin
+System.Globalization.CultureInfo.DefaultThreadCurrentCulture = new System.Globalization.CultureInfo("en-US");
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -27,13 +29,6 @@ builder.Services.AddIdentity<Kullanici, IdentityRole>(secenek =>
 })
 .AddEntityFrameworkStores<AppDbContext>()
 .AddDefaultTokenProviders();
-
-// Giris yapmamis kisi nereye yonlensin
-builder.Services.ConfigureApplicationCookie(secenek =>
-{
-    secenek.LoginPath = "/Account/Login";
-    secenek.AccessDeniedPath = "/Account/AccessDenied";
-});
 
 // Giriş ve yetkisiz sayfalarının adresleri
 builder.Services.ConfigureApplicationCookie(ayar =>

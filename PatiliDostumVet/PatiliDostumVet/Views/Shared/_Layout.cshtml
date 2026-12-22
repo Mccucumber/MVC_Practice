@@ -27,6 +27,7 @@
                         @if (User.IsInRole("Admin"))
                         {
                             <li class="nav-item"><a class="nav-link" asp-area="Admin" asp-controller="Uzmanlik" asp-action="Index">Uzmanlıklar</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-area="Admin" asp-controller="Hizmet" asp-action="Index">Hizmetler</a></li>
                         }
                         @if (User.IsInRole("Veteriner"))
                         {
