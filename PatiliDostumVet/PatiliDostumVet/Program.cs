@@ -35,6 +35,13 @@ builder.Services.ConfigureApplicationCookie(secenek =>
     secenek.AccessDeniedPath = "/Account/AccessDenied";
 });
 
+// Giriş ve yetkisiz sayfalarının adresleri
+builder.Services.ConfigureApplicationCookie(ayar =>
+{
+    ayar.LoginPath = "/Hesap/Giris";
+    ayar.AccessDeniedPath = "/Hesap/Yetkisiz";
+});
+
 var app = builder.Build();
 
 // Uygulama acilirken roller, admin ve ornek veriler hazirlansin
