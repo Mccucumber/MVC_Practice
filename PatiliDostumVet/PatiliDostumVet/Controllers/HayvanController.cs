@@ -93,7 +93,7 @@ namespace PatiliDostumVet.Controllers
                 return NotFound();
 
             if (!await _hayvanServisi.Sil(hayvan))
-                TempData["Hata"] = "Randevusu olan hayvan silinemez.";
+                TempData["Hata"] = "Randevusu veya aşı kaydı olan hayvan silinemez.";
 
             return RedirectToAction("Index");
         }

@@ -59,7 +59,8 @@ public class HayvanServisi
     {
         if (await _db.Randevular.AnyAsync(r => r.EvcilHayvanId == hayvan.Id))
             return false;
-
+        if (await _db.AsiKayitlari.AnyAsync(a => a.EvcilHayvanId == hayvan.Id))
+            return false;
         _db.EvcilHayvanlar.Remove(hayvan);
         await _db.SaveChangesAsync();
         return true;
