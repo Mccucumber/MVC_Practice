@@ -1,0 +1,31 @@
+@model EvcilHayvan
+@{
+    ViewData["Title"] = Model.Ad;
+    var asilar = (List<AsiKaydi>)ViewBag.Asilar;
+}
+
+<h2>@Model.Ad</h2>
+<p>
+    Tür: @Model.Tur<br />
+    Irk: @Model.Irk<br />
+    Doğum Tarihi: @Model.DogumTarihi.ToString("dd.MM.yyyy")<br />
+    Kilo: @Model.Kilo.ToString("0.##") kg
+</p>
+
+<h4>Aşı Kayıtları</h4>
+<table class="table table-striped">
+    <tr><th>Aşı</th><th>Yapıldığı Tarih</th><th>Sonraki Doz</th></tr>
+    @foreach (var a in asilar)
+    {
+        <tr>
+            <td>@a.AsiAdi</td>
+            <td>@a.YapildigiTarih.ToString("dd.MM.yyyy")</td>
+            <td>@(a.SonrakiDozTarihi?.ToString("dd.MM.yyyy") ?? "-")</td>
+        </tr>
+    }
+</table>
+@if (asilar.Count == 0)
+{
+    <p>Aşı kaydı yok.</p>
+}
+<a asp-action="Index" class="btn btn-secondary">Geri</a>

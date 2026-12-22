@@ -1,0 +1,33 @@
+@model EvcilHayvan
+@{
+    ViewData["Title"] = "Aşı Kayıtları";
+    var asilar = (List<AsiKaydi>)ViewBag.Asilar;
+}
+
+<h2>@Model.Ad - Aşı Kayıtları</h2>
+<p>Sahibi: @Model.Sahip.AdSoyad</p>
+<a asp-action="Ekle" asp-route-hayvanId="@Model.Id" class="btn btn-success mb-3">Yeni Aşı Ekle</a>
+
+<table class="table table-striped">
+    <tr><th>Aşı</th><th>Yapıldığı Tarih</th><th>Sonraki Doz</th><th></th></tr>
+    @foreach (var a in asilar)
+    {
+        <tr>
+            <td>@a.AsiAdi</td>
+            <td>@a.YapildigiTarih.ToString("dd.MM.yyyy")</td>
+            <td>@(a.SonrakiDozTarihi?.ToString("dd.MM.yyyy") ?? "-")</td>
+            <td>
+                <a asp-action="Duzenle" asp-route-id="@a.Id" class="btn btn-sm btn-primary">Düzenle</a>
+                <form asp-action="Sil" asp-route-id="@a.Id" method="post" class="d-inline"
+                      onsubmit="return confirm('Silinsin mi?');">
+                    <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+                </form>
+            </td>
+        </tr>
+    }
+</table>
+@if (asilar.Count == 0)
+{
+    <p>Aşı kaydı yok.</p>
+}
+<a asp-action="Index" class="btn btn-secondary">Geri</a>

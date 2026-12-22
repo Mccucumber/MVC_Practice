@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PatiliDostumVet.Data;
 using PatiliDostumVet.Models;
+using PatiliDostumVet.Services;
 // Ondalik sayilar her bilgisayarda nokta ile calissin
 System.Globalization.CultureInfo.DefaultThreadCurrentCulture = new System.Globalization.CultureInfo("en-US");
 
@@ -13,6 +14,10 @@ builder.Services.AddControllersWithViews();
 // Veritabani baglantisi
 builder.Services.AddDbContext<AppDbContext>(secenek =>
     secenek.UseSqlServer(builder.Configuration.GetConnectionString("VarsayilanBaglanti")));
+
+// Ortak servisler
+builder.Services.AddScoped<HayvanServisi>();
+builder.Services.AddScoped<AsiServisi>();
 
 // Identity (uyelik, giris, roller)
 builder.Services.AddIdentity<Kullanici, IdentityRole>(secenek =>
