@@ -1,0 +1,21 @@
+﻿@model Klinik
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Klinik Ekle" : "Klinik Düzenle";
+}
+
+<h2>@ViewData["Title"]</h2>
+<form method="post" class="col-md-6">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <label asp-for="Ad" class="form-label"></label>
+    <input asp-for="Ad" class="form-control mb-3" />
+    <label asp-for="Adres" class="form-label"></label>
+    <textarea asp-for="Adres" class="form-control mb-3"></textarea>
+    <label asp-for="Telefon" class="form-label"></label>
+    <input asp-for="Telefon" class="form-control mb-3" />
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+    <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,33 @@
+﻿@model Klinik
+@{
+    ViewData["Title"] = "Çalışma Saatleri";
+    var tr = System.Globalization.CultureInfo.GetCultureInfo("tr-TR");
+    var saatler = Model.CalismaSaatleri.OrderBy(s => ((int)s.Gun + 6) % 7).ToList();
+}
+
+<h2>@Model.Ad - Çalışma Saatleri</h2>
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
+<form asp-action="Saatler" asp-route-id="@Model.Id" method="post">
+    <table class="table">
+        <tr><th>Gün</th><th>Açılış</th><th>Kapanış</th><th>Kapalı</th></tr>
+        @for (int i = 0; i < saatler.Count; i++)
+        {
+            var s = saatler[i];
+            <tr>
+                <td>
+                    @tr.DateTimeFormat.GetDayName(s.Gun)
+                    <input type="hidden" name="saatler[@i].Id" value="@s.Id" />
+                </td>
+                <td><input type="time" name="saatler[@i].Acilis" value="@s.Acilis.ToString(@"hh\:mm")" class="form-control" required /></td>
+                <td><input type="time" name="saatler[@i].Kapanis" value="@s.Kapanis.ToString(@"hh\:mm")" class="form-control" required /></td>
+                <td><input type="checkbox" name="saatler[@i].Kapali" value="true" checked="@s.Kapali" class="form-check-input" /></td>
+            </tr>
+        }
+    </table>
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+    <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+</form>
