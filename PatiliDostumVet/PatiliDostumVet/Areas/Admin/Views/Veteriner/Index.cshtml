@@ -1,0 +1,30 @@
+﻿@model List<Veteriner>
+@{
+    ViewData["Title"] = "Veterinerler";
+}
+
+<h2>Veterinerler</h2>
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+<a asp-action="Ekle" class="btn btn-success mb-3">Yeni Ekle</a>
+
+<table class="table table-striped">
+    <tr><th>Ad Soyad</th><th>Klinik</th><th>Uzmanlık</th><th></th></tr>
+    @foreach (var v in Model)
+    {
+        <tr>
+            <td>@v.AdSoyad</td>
+            <td>@v.Klinik.Ad</td>
+            <td>@string.Join(", ", v.Uzmanliklar.Select(u => u.Ad))</td>
+            <td>
+                <a asp-action="Duzenle" asp-route-id="@v.Id" class="btn btn-sm btn-primary">Düzenle</a>
+                <form asp-action="Sil" asp-route-id="@v.Id" method="post" class="d-inline"
+                      onsubmit="return confirm('Silinsin mi?');">
+                    <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+                </form>
+            </td>
+        </tr>
+    }
+</table>
