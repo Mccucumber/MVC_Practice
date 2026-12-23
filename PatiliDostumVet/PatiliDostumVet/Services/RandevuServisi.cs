@@ -59,6 +59,24 @@ public class RandevuServisi
         return saatler;
     }
 
+    // Bir hizmet ve gun icin bos saati olan veterinerler (API ve MCP kullanir)
+    public async Task<List<UygunHekimDto>> UygunHekimler(int hizmetId, DateTime tarih)
+    {
+        var sonuc = new List<UygunHekimDto>();
+        foreach (var v in await HizmetiVerenler(hizmetId))
+        {
+            var saatler = await UygunSaatler(v.Id, hizmetId, tarih);
+            if (saatler.Count > 0)
+                sonuc.Add(new UygunHekimDto
+                {
+                    Id = v.Id,
+                    AdSoyad = v.AdSoyad,
+                    Saatler = saatler.Select(s => s.ToString(@"hh\:mm")).ToList()
+                });
+        }
+        return sonuc;
+    }
+
     // ----- Randevu alma ve degistirme (hata yoksa null doner) -----
 
     public async Task<string> Olustur(string sahipId, int hayvanId, int veterinerId, int hizmetId, DateTime baslangic)

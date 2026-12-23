@@ -13,10 +13,26 @@ namespace PatiliDostumVet.Controllers.Api
     public class VeterinerlerApiController : ControllerBase
     {
         private readonly AppDbContext _db;
+        private readonly RandevuServisi _randevuServisi;
 
-        public VeterinerlerApiController(AppDbContext db)
+        public VeterinerlerApiController(AppDbContext db, RandevuServisi randevuServisi)
         {
             _db = db;
+            _randevuServisi = randevuServisi;
+        }
+
+        // GET api/veterinerler/uygun?hizmetId=1&tarih=2026-12-24
+        [HttpGet("uygun")]
+        public async Task<ActionResult<List<UygunHekimDto>>> Uygun(int? hizmetId, DateTime? tarih)
+        {
+            if (hizmetId == null || tarih == null)
+                return BadRequest("hizmetId ve tarih zorunlu.");
+            if (tarih.Value.Date < DateTime.Today)
+                return BadRequest("Geçmiş bir tarih olamaz.");
+            if (!(await _randevuServisi.Hizmetler()).Any(h => h.Id == hizmetId))
+                return NotFound();
+
+            return await _randevuServisi.UygunHekimler(hizmetId.Value, tarih.Value.Date);
         }
 
         // GET api/veterinerler?klinikId=1&uzmanlikId=2&hizmetId=3

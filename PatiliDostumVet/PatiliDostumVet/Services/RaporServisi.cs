@@ -4,7 +4,7 @@ using PatiliDostumVet.Models;
 
 namespace PatiliDostumVet.Services;
 
-// Randevu raporlari (API ve MCP ayni sinifi kullanir)
+// Randevu raporlari
 public class RaporServisi
 {
     private readonly AppDbContext _db;
@@ -42,29 +42,5 @@ public class RaporServisi
             .ToListAsync();
 
         return liste.OrderByDescending(x => x.Ciro).ToList();
-    }
-
-    // Uyenin kendi hayvanlarinin randevulari
-    public async Task<List<RandevuBilgiDto>> UyeninRandevulari(string sahipId)
-    {
-        var randevular = await _db.Randevular
-            .Include(r => r.EvcilHayvan)
-            .Include(r => r.Hizmet)
-            .Include(r => r.Veteriner)
-            .Where(r => r.EvcilHayvan.SahipId == sahipId)
-            .OrderByDescending(r => r.Baslangic)
-            .ToListAsync();
-
-        return randevular.Select(r => new RandevuBilgiDto
-        {
-            Id = r.Id,
-            HayvanAdi = r.EvcilHayvan.Ad,
-            Hizmet = r.Hizmet.Ad,
-            Veteriner = r.Veteriner.AdSoyad,
-            Baslangic = r.Baslangic,
-            Bitis = r.Bitis,
-            Durum = r.Durum.ToString(),
-            Ucret = r.Ucret
-        }).ToList();
     }
 }
