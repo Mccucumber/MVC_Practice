@@ -6,14 +6,21 @@
 - GitHub: https://github.com/Mccucumber/MVC_Practice
 
 ## Proje Tanıtımı
+PatiliDostumVet, veteriner kliniklerinde randevu ve hasta takibi için geliştirilmiş bir web uygulamasıdır. Üyeler hayvanlarını kaydeder, aşı takvimini izler ve randevu alır. Veteriner randevuyu onaylar veya reddeder ve muayene notu girer. Admin klinikleri, hizmetleri, hekimleri ve müsaitlikleri yönetir.
+
 ASP.NET Core MVC (.NET 10), EF Core, SQL Server LocalDB, Identity, Bootstrap 5 ve MCP C# SDK.
 
 Roller: Admin (tanımlamalar), Veteriner (onay, red, muayene notu), Üye (hayvan ve randevu).
 
 ## Kurulum
-Proje klasöründe `dotnet run --launch-profile http`. Veritabanı ilk açılışta oluşur.
+Proje klasöründe `dotnet run --launch-profile http`. Veritabanı ilk açılışta oluşur. SQL Server LocalDB gerekir. Adres: http://localhost:5150
 
-Admin: b241210374@sakarya.edu.tr / sau
+| Rol | E-posta | Şifre |
+|---|---|---|
+| Admin | b241210374@sakarya.edu.tr | sau |
+| Veteriner | veteriner1@patilidostum.com | sau |
+| Veteriner | veteriner2@patilidostum.com | sau |
+| Üye | uye@patilidostum.com | sau |
 
 ## Veritabanı Modeli
 ```mermaid
@@ -34,8 +41,14 @@ erDiagram
   Randevu ||--o| MuayeneNotu : not
 ```
 
+- Her klinik kendi çalışma saatlerine, hizmetlerine ve veterinerlerine sahiptir.
+- Veteriner bir kullanıcı hesabına bağlıdır; uzmanlık ve hizmetlerle çoka çok ilişkisi vardır.
+- Randevu; hayvan, hizmet ve veterineri bağlar, alındığı andaki süre ve ücreti saklar.
+- Muayene notu randevuyla bire birdir.
+- API anahtarının kendisi değil, SHA-256 özeti saklanır.
+
 ## REST API
-Hepsi `Authorization: Bearer <anahtar>` ister. Anahtar "API Anahtarım" sayfasından üretilir.
+Hepsi `Authorization: Bearer <anahtar>` ister. Anahtar "API Anahtarım" sayfasından üretilir. Rapor ucu, giriş yapmış Admin oturumunu da kabul eder (Admin Paneli bunu kullanır).
 
 | Metot | Adres | Açıklama |
 |---|---|---|
@@ -68,8 +81,20 @@ Araçlar: `hayvanlarim`, `asi_takvimi`, `hayvan_ekle` (yazar), `hizmetleri_liste
 
 ## Ekran Görüntüleri
 
+### Ana sayfa ve giriş
 ![Ana sayfa](ekran/anasayfa.png)
+![Giriş ve doğrulama](ekran/giris.png)
 
+### Üye
+![Hayvanlarım](ekran/hayvanlarim.png)
 ![Randevu alma](ekran/randevu.png)
 
+### Veteriner ve Admin
+![Randevu onayı](ekran/veteriner.png)
 ![Admin paneli](ekran/admin.png)
+
+### REST API ve MCP
+![API isteği ve cevabı](ekran/api.png)
+![MCP ile randevu oluşturma](ekran/mcp-randevu.png)
+![MCP çakışma uyarısı](ekran/mcp-cakisma.png)
+

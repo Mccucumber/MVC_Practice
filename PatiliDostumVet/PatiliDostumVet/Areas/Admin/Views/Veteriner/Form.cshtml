@@ -1,0 +1,48 @@
+﻿@model VeterinerViewModel
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Veteriner Ekle" : "Veteriner Düzenle";
+}
+
+<h2>@ViewData["Title"]</h2>
+<form method="post" class="col-md-6">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <label class="form-label">Ad Soyad</label>
+    <input asp-for="AdSoyad" class="form-control mb-3" />
+    @if (Model.Id == 0)
+    {
+        <div class="alert alert-info">E-posta zaten kayıtlıysa o hesaba veteriner rolü eklenir, şifresi değişmez (şifreyi boş bırakabilirsin).</div>
+        <label class="form-label">E-posta</label>
+        <input asp-for="Eposta" class="form-control mb-3" />
+        <label class="form-label">Şifre</label>
+        <input asp-for="Sifre" class="form-control mb-3" />
+    }
+    <label class="form-label">Klinik</label>
+    <select asp-for="KlinikId" asp-items="ViewBag.Klinikler" class="form-select mb-3">
+        <option value="0">Seçiniz</option>
+    </select>
+    <label class="form-label">Hakkında</label>
+    <textarea asp-for="Biyografi" class="form-control mb-3"></textarea>
+
+    <h5>Uzmanlıklar</h5>
+    @foreach (Uzmanlik u in ViewBag.Uzmanliklar)
+    {
+        <label class="d-block">
+            <input type="checkbox" name="UzmanlikIdler" value="@u.Id" checked="@Model.UzmanlikIdler.Contains(u.Id)" /> @u.Ad
+        </label>
+    }
+
+    <h5 class="mt-3">Verdiği Hizmetler</h5>
+    @foreach (Hizmet h in ViewBag.Hizmetler)
+    {
+        <label class="d-block">
+            <input type="checkbox" name="HizmetIdler" value="@h.Id" checked="@Model.HizmetIdler.Contains(h.Id)" /> @h.Ad (@h.Klinik.Ad)
+        </label>
+    }
+
+    <button type="submit" class="btn btn-primary mt-3">Kaydet</button>
+    <a asp-action="Index" class="btn btn-secondary mt-3">Vazgeç</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

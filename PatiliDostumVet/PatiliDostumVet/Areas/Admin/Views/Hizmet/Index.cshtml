@@ -1,0 +1,32 @@
+﻿@model List<Hizmet>
+@{
+    ViewData["Title"] = "Hizmetler";
+}
+
+<h2>Hizmetler</h2>
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+<a asp-action="Ekle" class="btn btn-success mb-3">Yeni Ekle</a>
+
+<table class="table table-striped">
+    <tr><th>Hizmet</th><th>Klinik</th><th>Süre</th><th>Ücret</th><th>Durum</th><th></th></tr>
+    @foreach (var h in Model)
+    {
+        <tr>
+            <td>@h.Ad</td>
+            <td>@h.Klinik.Ad</td>
+            <td>@h.SureDakika dk</td>
+            <td>@h.Ucret.ToString("0.00") TL</td>
+            <td>@(h.Aktif ? "Aktif" : "Pasif")</td>
+            <td>
+                <a asp-action="Duzenle" asp-route-id="@h.Id" class="btn btn-sm btn-primary">Düzenle</a>
+                <form asp-action="Sil" asp-route-id="@h.Id" method="post" class="d-inline"
+                      onsubmit="return confirm('Silinsin mi?');">
+                    <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+                </form>
+            </td>
+        </tr>
+    }
+</table>
