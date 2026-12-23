@@ -60,10 +60,10 @@ public class RandevuAraclari
         if (hayvanlar.Count > 1)
             return "Bu adda birden fazla hayvan var, randevuyu web sayfasından al.";
 
-        // Sadece 30 dakikalik adimlardaki bos saatler kabul edilir
+        // Saat 30 dakikalik adimda olmali (veya listedeki saatlerden biri)
         var saatler = await _randevuServisi.UygunSaatler(veterinerId, hizmetId, baslangic.Date, hayvanlar[0].Id);
-        if (!saatler.Contains(baslangic.TimeOfDay))
-            return "Bu saat uygun değil. uygun_saatler aracıyla boş saatlere bak.";
+        if (baslangic.Minute % 30 != 0 && !saatler.Contains(baslangic.TimeOfDay))
+            return "Randevu saati 30 dakikalık adımlarda olmalı. uygun_saatler ile boş saatlere bak.";
 
         var hata = await _randevuServisi.Olustur(sahipId, hayvanlar[0].Id, veterinerId, hizmetId, baslangic);
         return hata ?? "Randevu oluşturuldu, onay bekliyor.";

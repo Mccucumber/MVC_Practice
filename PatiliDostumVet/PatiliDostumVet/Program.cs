@@ -55,7 +55,7 @@ builder.Services.AddMcpServer()
     .WithHttpTransport(ayar => ayar.Stateless = true)
     .WithTools<HayvanAraclari>()
     .WithTools<RandevuAraclari>();
-
+builder.Services.AddScoped<FotografServisi>();   // diger AddScoped satirlarinin yanina
 var app = builder.Build();
 
 // Uygulama acilirken roller, admin ve ornek veriler hazirlansin
@@ -71,6 +71,7 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseStaticFiles();
 app.UseRouting();
 
 // Once kimlik dogrulama, sonra yetkilendirme

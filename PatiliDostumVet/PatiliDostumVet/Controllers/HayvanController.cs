@@ -13,12 +13,15 @@ namespace PatiliDostumVet.Controllers
         private readonly HayvanServisi _hayvanServisi;
         private readonly AsiServisi _asiServisi;
         private readonly UserManager<Kullanici> _kullaniciYonetici;
+        private readonly FotografServisi _fotografServisi;
 
-        public HayvanController(HayvanServisi hayvanServisi, AsiServisi asiServisi, UserManager<Kullanici> kullaniciYonetici)
+        public HayvanController(HayvanServisi hayvanServisi, AsiServisi asiServisi,
+            UserManager<Kullanici> kullaniciYonetici, FotografServisi fotografServisi)
         {
             _hayvanServisi = hayvanServisi;
             _asiServisi = asiServisi;
             _kullaniciYonetici = kullaniciYonetici;
+            _fotografServisi = fotografServisi;
         }
 
         // Giris yapan kullanicinin id'si
@@ -47,13 +50,16 @@ namespace PatiliDostumVet.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Ekle(EvcilHayvan model)
+        public async Task<IActionResult> Ekle(EvcilHayvan model, IFormFile foto)
         {
             model.Id = 0;
             TarihKontrol(model);
+            FotografKontrol(foto);
             if (!ModelState.IsValid)
                 return View("Form", model);
 
+            // Formdan gelen yol kullanilmaz, sadece yuklenen dosyanin yolu yazilir
+            model.FotografYolu = await _fotografServisi.Kaydet(foto);
             await _hayvanServisi.Ekle(model, KullaniciId);
             return RedirectToAction("Index");
         }
@@ -69,7 +75,7 @@ namespace PatiliDostumVet.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Duzenle(int id, EvcilHayvan model)
+        public async Task<IActionResult> Duzenle(int id, EvcilHayvan model, IFormFile foto)
         {
             var hayvan = await _hayvanServisi.SahibinHayvani(id, KullaniciId);
             if (hayvan == null)
@@ -77,10 +83,18 @@ namespace PatiliDostumVet.Controllers
 
             model.Id = id;
             TarihKontrol(model);
+            FotografKontrol(foto);
             if (!ModelState.IsValid)
+            {
+                model.FotografYolu = hayvan.FotografYolu;
                 return View("Form", model);
+            }
 
+            var eskiYol = hayvan.FotografYolu;
+            model.FotografYolu = await _fotografServisi.Kaydet(foto);
             await _hayvanServisi.Guncelle(hayvan, model);
+            if (model.FotografYolu != null)
+                _fotografServisi.Sil(eskiYol);
             return RedirectToAction("Index");
         }
 
@@ -92,10 +106,19 @@ namespace PatiliDostumVet.Controllers
             if (hayvan == null)
                 return NotFound();
 
-            if (!await _hayvanServisi.Sil(hayvan))
-                TempData["Hata"] = "Randevusu veya aşı kaydı olan hayvan silinemez.";
+            if (await _hayvanServisi.Sil(hayvan))
+                _fotografServisi.Sil(hayvan.FotografYolu);
+            else
+                TempData["Hata"] = "Randevusu olan hayvan silinemez.";
 
             return RedirectToAction("Index");
+        }
+
+        private void FotografKontrol(IFormFile foto)
+        {
+            var hata = _fotografServisi.Kontrol(foto);
+            if (hata != null)
+                ModelState.AddModelError("", hata);
         }
 
         private void TarihKontrol(EvcilHayvan model)

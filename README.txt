@@ -1,1 +1,0 @@
-Bu Çalışma hakkında daha sora yorum yapılacaktır.
