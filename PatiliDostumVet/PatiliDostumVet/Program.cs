@@ -48,11 +48,13 @@ builder.Services.ConfigureApplicationCookie(ayar =>
 });
 
 builder.Services.AddScoped<ApiAnahtariServisi>();
+builder.Services.AddScoped<RaporServisi>();
 builder.Services.AddAuthentication()
     .AddScheme<AuthenticationSchemeOptions, ApiAnahtariDogrulama>(ApiAnahtariDogrulama.Sema, null);
 builder.Services.AddMcpServer()
     .WithHttpTransport(ayar => ayar.Stateless = true)
-    .WithTools<HayvanAraclari>();
+    .WithTools<HayvanAraclari>()
+    .WithTools<RandevuAraclari>();
 
 var app = builder.Build();
 
