@@ -5,6 +5,10 @@
 }
 
 <h2>@Model.Ad</h2>
+@if (Model.FotografYolu != null)
+{
+    <img src="@Model.FotografYolu" alt="@Model.Ad" class="img-thumbnail mb-3" style="max-width: 250px;" />
+}
 <p>
     Tür: @Model.Tur<br />
     Irk: @Model.Irk<br />

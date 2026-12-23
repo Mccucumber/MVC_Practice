@@ -27,7 +27,7 @@ public static class VeriEkleyici
         }
 
         // 2) Admin hesabi
-        await KullaniciOlustur(kullaniciYoneticisi, "ufuk.bayraktar@ogr.sakarya.edu.tr", "Ufuk Berk Bayraktar", "sau", "Admin");
+        await KullaniciOlustur(kullaniciYoneticisi, "b241210374@sakarya.edu.tr", "Ufuk Berk Bayraktar", "sau", "Admin");
 
         // 3) Ornek veriler (sadece veritabani bossa eklenir)
         if (await db.Klinikler.AnyAsync())

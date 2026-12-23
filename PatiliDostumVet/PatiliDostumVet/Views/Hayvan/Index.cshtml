@@ -22,10 +22,16 @@
 <a asp-action="Ekle" class="btn btn-success mb-3">Yeni Hayvan Ekle</a>
 
 <table class="table table-striped">
-    <tr><th>Adı</th><th>Tür</th><th>Irk</th><th>Doğum Tarihi</th><th>Kilo (kg)</th><th></th></tr>
+    <tr><th></th><th>Adı</th><th>Tür</th><th>Irk</th><th>Doğum Tarihi</th><th>Kilo (kg)</th><th></th></tr>
     @foreach (var h in Model)
     {
         <tr>
+            <td>
+                @if (h.FotografYolu != null)
+                {
+                    <img src="@h.FotografYolu" alt="@h.Ad" class="rounded" width="60" height="60" style="object-fit: cover;" />
+                }
+            </td>
             <td>@h.Ad</td>
             <td>@h.Tur</td>
             <td>@h.Irk</td>
@@ -35,7 +41,7 @@
                 <a asp-action="Detay" asp-route-id="@h.Id" class="btn btn-sm btn-info">Detay</a>
                 <a asp-action="Duzenle" asp-route-id="@h.Id" class="btn btn-sm btn-primary">Düzenle</a>
                 <form asp-action="Sil" asp-route-id="@h.Id" method="post" class="d-inline"
-                      onsubmit="return confirm('Silinsin mi?');">
+                      onsubmit="return confirm('Silinsin mi? Aşı kayıtları da silinir.');">
                     <button type="submit" class="btn btn-sm btn-danger">Sil</button>
                 </form>
             </td>
