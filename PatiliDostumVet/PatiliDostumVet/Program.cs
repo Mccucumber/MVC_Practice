@@ -47,6 +47,7 @@ builder.Services.ConfigureApplicationCookie(ayar =>
     ayar.AccessDeniedPath = "/Hesap/Yetkisiz";
 });
 
+builder.Services.AddScoped<VeterinerServisi>();
 builder.Services.AddScoped<ApiAnahtariServisi>();
 builder.Services.AddScoped<RaporServisi>();
 builder.Services.AddAuthentication()

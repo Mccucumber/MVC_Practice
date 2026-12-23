@@ -40,6 +40,17 @@ public class HayvanServisi
         return await _db.EvcilHayvanlar.Include(h => h.Sahip).FirstOrDefaultAsync(h => h.Id == id);
     }
 
+    // Uygunsa null, değilse hata mesajı döner (MVC ve MCP kullanır)
+    public string Kontrol(EvcilHayvan h)
+    {
+        if (string.IsNullOrWhiteSpace(h.Ad) || h.Ad.Length > 50 || string.IsNullOrWhiteSpace(h.Tur) || h.Tur.Length > 50 || h.Irk?.Length > 50)
+            return "Ad ve tür zorunlu; ad, tür ve ırk en fazla 50 karakter.";
+        if (h.DogumTarihi.Date > DateTime.Today)
+            return "Doğum tarihi ileri bir tarih olamaz.";
+        if (h.Kilo < 0.1m || h.Kilo > 500)
+            return "Kilo 0,1 ile 500 arasında olmalı.";
+        return null;
+    }
     public async Task Ekle(EvcilHayvan form, string sahipId)
     {
         var hayvan = new EvcilHayvan { SahipId = sahipId };

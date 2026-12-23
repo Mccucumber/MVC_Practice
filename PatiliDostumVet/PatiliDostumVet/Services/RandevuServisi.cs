@@ -106,7 +106,10 @@ public class RandevuServisi
             var hata = Kontrol(bilgi, veterinerId, baslangic);
             if (hata != null)
                 return hata;
-
+            // Saat, tam/yarım saat veya müsaitlik başlangıcından 30 dk adımlarla olmalı
+            if (baslangic.Minute % 30 != 0 && !bilgi.Veteriner.Musaitlikler.Any(m => m.Gun == baslangic.DayOfWeek
+                    && (baslangic.TimeOfDay - m.Baslangic).TotalMinutes % 30 == 0))
+                return "Randevu saati 30 dakikalık adımlarda olmalı.";
             randevu.EvcilHayvanId = hayvanId;
             randevu.VeterinerId = veterinerId;
             randevu.HizmetId = hizmetId;

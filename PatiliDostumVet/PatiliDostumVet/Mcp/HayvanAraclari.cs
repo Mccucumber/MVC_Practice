@@ -74,6 +74,10 @@ public class HayvanAraclari
             return "Kilo 0,1 ile 500 arasında olmalı.";
 
         var form = new EvcilHayvan { Ad = ad, Tur = tur, Irk = irk, DogumTarihi = dogumTarihi, Kilo = kilo };
+        var hata = _hayvanServisi.Kontrol(form);
+        if (hata != null)
+            return hata;
+
         await _hayvanServisi.Ekle(form, Id(kullanici));
         return $"{ad} kaydedildi.";
     }

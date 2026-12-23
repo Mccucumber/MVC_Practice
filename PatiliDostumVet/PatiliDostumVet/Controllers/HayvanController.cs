@@ -123,8 +123,9 @@ namespace PatiliDostumVet.Controllers
 
         private void TarihKontrol(EvcilHayvan model)
         {
-            if (model.DogumTarihi.Date > DateTime.Today)
-                ModelState.AddModelError("DogumTarihi", "Doğum tarihi ileri bir tarih olamaz.");
+            var hata = _hayvanServisi.Kontrol(model);
+            if (hata != null)
+                ModelState.AddModelError("", hata);
         }
     }
 }

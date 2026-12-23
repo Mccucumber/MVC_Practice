@@ -1,0 +1,35 @@
+﻿@{
+    ViewData["Title"] = "Admin Paneli";
+}
+
+<h2>Admin Paneli</h2>
+<div class="d-flex flex-wrap gap-2 mb-4">
+    <a asp-controller="Klinik" asp-action="Index" class="btn btn-outline-success">Klinikler</a>
+    <a asp-controller="Hizmet" asp-action="Index" class="btn btn-outline-success">Hizmetler</a>
+    <a asp-controller="Veteriner" asp-action="Index" class="btn btn-outline-success">Veterinerler</a>
+    <a asp-controller="Uzmanlik" asp-action="Index" class="btn btn-outline-success">Uzmanlıklar</a>
+    <a asp-controller="Hayvan" asp-action="Index" class="btn btn-outline-success">Hayvanlar</a>
+</div>
+
+<h4>Hizmet Raporu</h4>
+<div id="raporHata" class="alert alert-danger d-none">Rapor alınamadı.</div>
+<table class="table table-striped">
+    <thead><tr><th>Hizmet</th><th>Randevu Sayısı</th><th>Ciro (TL)</th></tr></thead>
+    <tbody id="rapor"></tbody>
+</table>
+
+@section Scripts {
+    <script>
+        // Rapor REST API'den alınır
+        $.getJSON("/api/raporlar/hizmetler", function (liste) {
+            $.each(liste, function (i, r) {
+                $("#rapor").append($("<tr>").append(
+                    $("<td>").text(r.hizmet),
+                    $("<td>").text(r.randevuSayisi),
+                    $("<td>").text(r.ciro)));
+            });
+        }).fail(function () {
+            $("#raporHata").removeClass("d-none");
+        });
+    </script>
+}

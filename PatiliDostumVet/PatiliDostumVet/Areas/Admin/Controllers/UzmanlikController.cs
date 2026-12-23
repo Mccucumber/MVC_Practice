@@ -79,6 +79,11 @@ namespace PatiliDostumVet.Areas.Admin.Controllers
             if (uzmanlik == null)
                 return NotFound();
 
+            if (await _db.Veterinerler.AnyAsync(v => v.Uzmanliklar.Any(u => u.Id == id)))
+            {
+                TempData["Hata"] = "Bu uzmanlık bir veterinere atanmış, silinemez.";
+                return RedirectToAction("Index");
+            }
             try
             {
                 _db.Remove(uzmanlik);

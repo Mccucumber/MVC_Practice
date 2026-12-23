@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace PatiliDostumVet.Areas.Admin.Views.Hizmet
+namespace PatiliDostumVet.Areas.Admin.Views.Home
 {
-    public class Index1Model : PageModel
+    public class IndexModel : PageModel
     {
         public void OnGet()
         {

@@ -26,6 +26,7 @@
                         @* Linkler sayfalar eklendikçe buraya gelecek *@
                         @if (User.IsInRole("Admin"))
                         {
+                            <li class="nav-item"><a class="nav-link" asp-area="Admin" asp-controller="Home" asp-action="Index">Admin Paneli</a></li>
                             <li class="nav-item"><a class="nav-link" asp-area="Admin" asp-controller="Uzmanlik" asp-action="Index">Uzmanlıklar</a></li>
                             <li class="nav-item"><a class="nav-link" asp-area="Admin" asp-controller="Hizmet" asp-action="Index">Hizmetler</a></li>
                             <li class="nav-item"><a class="nav-link" asp-area="Admin" asp-controller="Klinik" asp-action="Index">Klinikler</a></li>

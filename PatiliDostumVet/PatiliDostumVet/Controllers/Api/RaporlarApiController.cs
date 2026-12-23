@@ -7,7 +7,7 @@ namespace PatiliDostumVet.Controllers.Api
 {
     [ApiController]
     [Route("api/raporlar")]
-    [Authorize(AuthenticationSchemes = ApiAnahtariDogrulama.Sema, Roles = "Admin")]
+    [Authorize(AuthenticationSchemes = "Identity.Application," + ApiAnahtariDogrulama.Sema, Roles = "Admin")]
     public class RaporlarApiController : ControllerBase
     {
         private readonly RaporServisi _raporServisi;

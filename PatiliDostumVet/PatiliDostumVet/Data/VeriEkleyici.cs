@@ -40,7 +40,7 @@ public static class VeriEkleyici
         {
             Ad = "PatiliDostum Veteriner Kliniği",
             Adres = "Örnek Mah. Örnek Sok. No:1",
-            Telefon = "0264 000 00 00"
+            Telefon = "02640000000"
         };
         db.Klinikler.Add(klinik);
         await db.SaveChangesAsync();
