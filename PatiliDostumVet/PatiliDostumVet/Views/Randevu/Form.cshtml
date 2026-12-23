@@ -1,0 +1,108 @@
+@model RandevuViewModel
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Randevu Al" : "Randevu Düzenle";
+    var hayvanlar = (List<EvcilHayvan>)ViewBag.Hayvanlar;
+    var hizmetler = (List<Hizmet>)ViewBag.Hizmetler;
+    var veterinerler = (List<Veteriner>)ViewBag.Veterinerler;
+    var saatler = (List<TimeSpan>)ViewBag.Saatler;
+}
+
+<h2>@ViewData["Title"]</h2>
+@if (hayvanlar.Count == 0)
+{
+    <div class="alert alert-info">Randevu almak için önce <a asp-controller="Hayvan" asp-action="Ekle">hayvan ekle</a>.</div>
+}
+
+<form method="post" class="col-md-6" id="randevuFormu">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <label asp-for="EvcilHayvanId" class="form-label"></label>
+    <select asp-for="EvcilHayvanId" class="form-select">
+        <option value="0">Seçiniz</option>
+        @foreach (var h in hayvanlar)
+        {
+            <option value="@h.Id">@h.Ad (@h.Tur)</option>
+        }
+    </select>
+    <span asp-validation-for="EvcilHayvanId" class="text-danger d-block mb-3"></span>
+
+    <label asp-for="HizmetId" class="form-label"></label>
+    <select asp-for="HizmetId" class="form-select">
+        <option value="0">Seçiniz</option>
+        @foreach (var h in hizmetler)
+        {
+            <option value="@h.Id">@h.Ad - @h.SureDakika dk - @h.Ucret.ToString("0.##") TL (@h.Klinik.Ad)</option>
+        }
+    </select>
+    <span asp-validation-for="HizmetId" class="text-danger d-block mb-3"></span>
+
+    <label asp-for="VeterinerId" class="form-label"></label>
+    <select asp-for="VeterinerId" class="form-select">
+        <option value="0">Seçiniz</option>
+        @foreach (var v in veterinerler)
+        {
+            <option value="@v.Id">@v.AdSoyad</option>
+        }
+    </select>
+    <span asp-validation-for="VeterinerId" class="text-danger d-block mb-3"></span>
+
+    <label asp-for="Tarih" class="form-label"></label>
+    <input asp-for="Tarih" class="form-control" min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+    <span asp-validation-for="Tarih" class="text-danger d-block mb-3"></span>
+
+    <label asp-for="Saat" class="form-label"></label>
+    <select id="Saat" name="Saat" class="form-select" data-val="true" data-val-required="Saat seç.">
+        <option value="">Seçiniz</option>
+        @foreach (var s in saatler)
+        {
+            <option value="@s.ToString(@"hh\:mm")" selected="@(Model.Saat == s)">@s.ToString(@"hh\:mm")</option>
+        }
+    </select>
+    <span asp-validation-for="Saat" class="text-danger d-block"></span>
+    <div id="saatUyari" class="alert alert-warning mt-2 d-none">Bu seçim için uygun saat yok. Başka bir gün veya veteriner seç.</div>
+
+    <button type="submit" class="btn btn-primary mt-3">Kaydet</button>
+    <a asp-action="Index" class="btn btn-secondary mt-3">Vazgeç</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Secim kutusunu bastan doldurur
+        function doldur(kutu, liste) {
+            kutu.empty().append($("<option>", { value: kutu.attr("id") === "Saat" ? "" : "0", text: "Seçiniz" }));
+            $.each(liste, function (i, secenek) {
+                kutu.append($("<option>", secenek));
+            });
+        }
+
+        function saatleriGetir() {
+            var veri = {
+                veterinerId: $("#VeterinerId").val(),
+                hizmetId: $("#HizmetId").val(),
+                tarih: $("#Tarih").val(),
+                hayvanId: $("#EvcilHayvanId").val(),
+                randevuId: @Model.Id
+            };
+            $("#saatUyari").addClass("d-none");
+            doldur($("#Saat"), []);
+            if (veri.veterinerId === "0" || veri.hizmetId === "0" || !veri.tarih) {
+                return;
+            }
+
+            $.getJSON("@Url.Action("Saatler")", veri, function (saatler) {
+                doldur($("#Saat"), $.map(saatler, function (s) { return { value: s, text: s }; }));
+                $("#saatUyari").toggleClass("d-none", saatler.length > 0);
+            });
+        }
+
+        $("#HizmetId").on("change", function () {
+            $.getJSON("@Url.Action("Veterinerler")", { hizmetId: $(this).val() }, function (liste) {
+                doldur($("#VeterinerId"), $.map(liste, function (v) { return { value: v.id, text: v.ad }; }));
+                saatleriGetir();
+            });
+        });
+
+        $("#VeterinerId, #Tarih, #EvcilHayvanId").on("change", saatleriGetir);
+    </script>
+}

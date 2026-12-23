@@ -1,0 +1,52 @@
+@model Randevu
+@{
+    ViewData["Title"] = "Randevu";
+}
+
+<h2>Randevu</h2>
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+<p><partial name="_Durum" model="Model.Durum" /></p>
+<p>
+    Tarih: @Model.Baslangic.ToString("dd.MM.yyyy HH:mm") - @Model.Bitis.ToString("HH:mm")<br />
+    Hayvan: @Model.EvcilHayvan.Ad (@Model.EvcilHayvan.Tur)<br />
+    Sahibi: @Model.EvcilHayvan.Sahip.AdSoyad<br />
+    Hizmet: @Model.Hizmet.Ad<br />
+    Veteriner: @Model.Veteriner.AdSoyad<br />
+    Ücret: @Model.Ucret.ToString("0.##") TL
+</p>
+<a asp-area="" asp-controller="Asi" asp-action="Kayitlar" asp-route-id="@Model.EvcilHayvanId" class="btn btn-sm btn-outline-primary mb-3">Aşı Kayıtları</a>
+
+@if (Model.Durum == RandevuDurumu.Bekliyor)
+{
+    <form asp-action="Onayla" asp-route-id="@Model.Id" method="post" class="mb-3">
+        <button type="submit" class="btn btn-success">Onayla</button>
+    </form>
+    <form asp-action="Reddet" asp-route-id="@Model.Id" method="post" class="col-md-6 mb-3">
+        <input type="text" name="neden" maxlength="300" class="form-control mb-2" placeholder="Red nedeni (isteğe bağlı)" />
+        <button type="submit" class="btn btn-danger">Reddet</button>
+    </form>
+}
+@if (!string.IsNullOrEmpty(Model.RedNedeni))
+{
+    <div class="alert alert-danger">Red nedeni: @Model.RedNedeni</div>
+}
+@if (Model.Durum == RandevuDurumu.Onaylandi || Model.Durum == RandevuDurumu.Tamamlandi)
+{
+    <form asp-action="NotYaz" asp-route-id="@Model.Id" method="post" class="col-md-6 mb-3">
+        <label class="form-label">Muayene Notu</label>
+        <textarea name="metin" rows="4" maxlength="2000" class="form-control mb-2" required>@Model.MuayeneNotu?.Metin</textarea>
+        <button type="submit" class="btn btn-primary">@(Model.Durum == RandevuDurumu.Onaylandi ? "Notu Kaydet ve Tamamla" : "Notu Güncelle")</button>
+    </form>
+}
+
+<a asp-action="Index" class="btn btn-secondary">Geri</a>
+@if (User.IsInRole("Admin"))
+{
+    <form asp-action="Sil" asp-route-id="@Model.Id" method="post" class="d-inline"
+          onsubmit="return confirm('Randevu tamamen silinsin mi?');">
+        <button type="submit" class="btn btn-outline-danger">Sil</button>
+    </form>
+}

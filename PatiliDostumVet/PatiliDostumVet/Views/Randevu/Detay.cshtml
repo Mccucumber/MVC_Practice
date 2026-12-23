@@ -1,0 +1,26 @@
+@model Randevu
+@{
+    ViewData["Title"] = "Randevu Detayı";
+}
+
+<h2>Randevu Detayı</h2>
+<p><partial name="_Durum" model="Model.Durum" /></p>
+<p>
+    Tarih: @Model.Baslangic.ToString("dd.MM.yyyy HH:mm") - @Model.Bitis.ToString("HH:mm")<br />
+    Hayvan: @Model.EvcilHayvan.Ad<br />
+    Hizmet: @Model.Hizmet.Ad<br />
+    Veteriner: @Model.Veteriner.AdSoyad<br />
+    Ücret: @Model.Ucret.ToString("0.##") TL
+</p>
+
+@if (!string.IsNullOrEmpty(Model.RedNedeni))
+{
+    <div class="alert alert-danger">Red nedeni: @Model.RedNedeni</div>
+}
+@if (Model.MuayeneNotu != null)
+{
+    <h4>Muayene Notu</h4>
+    <p style="white-space: pre-line">@Model.MuayeneNotu.Metin</p>
+}
+
+<a asp-action="Index" class="btn btn-secondary">Geri</a>

@@ -35,13 +35,14 @@
                         {
                             <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Asi" asp-action="Index">Aşı Kayıtları</a></li>
                         }
-                        @if (User.IsInRole("Veteriner"))
+                        @if (User.IsInRole("Admin") || User.IsInRole("Veteriner"))
                         {
-                            <li class="nav-item"><span class="nav-link disabled">Randevu Onayları</span></li>
+                            <li class="nav-item"><a class="nav-link" asp-area="Vet" asp-controller="Randevu" asp-action="Index">Randevular</a></li>
                         }
                         @if (User.IsInRole("Uye"))
                         {
                             <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Hayvan" asp-action="Index">Hayvanlarım</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Randevu" asp-action="Index">Randevularım</a></li>
                         }
                     </ul>
                     <ul class="navbar-nav">

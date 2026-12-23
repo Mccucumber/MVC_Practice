@@ -1,0 +1,13 @@
+@model PatiliDostumVet.Models.RandevuDurumu
+@{
+    var yazi = "Bekliyor";
+    var renk = "bg-warning text-dark";
+    switch (Model)
+    {
+        case PatiliDostumVet.Models.RandevuDurumu.Onaylandi: yazi = "Onaylandı"; renk = "bg-success"; break;
+        case PatiliDostumVet.Models.RandevuDurumu.Reddedildi: yazi = "Reddedildi"; renk = "bg-danger"; break;
+        case PatiliDostumVet.Models.RandevuDurumu.Tamamlandi: yazi = "Tamamlandı"; renk = "bg-primary"; break;
+        case PatiliDostumVet.Models.RandevuDurumu.IptalEdildi: yazi = "İptal Edildi"; renk = "bg-secondary"; break;
+    }
+}
+<span class="badge @renk">@yazi</span>

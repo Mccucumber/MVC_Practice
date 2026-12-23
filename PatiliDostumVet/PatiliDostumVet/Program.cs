@@ -18,6 +18,7 @@ builder.Services.AddDbContext<AppDbContext>(secenek =>
 // Ortak servisler
 builder.Services.AddScoped<HayvanServisi>();
 builder.Services.AddScoped<AsiServisi>();
+builder.Services.AddScoped<RandevuServisi>();
 
 // Identity (uyelik, giris, roller)
 builder.Services.AddIdentity<Kullanici, IdentityRole>(secenek =>
