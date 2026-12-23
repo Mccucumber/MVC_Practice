@@ -3,6 +3,10 @@ using Microsoft.EntityFrameworkCore;
 using PatiliDostumVet.Data;
 using PatiliDostumVet.Models;
 using PatiliDostumVet.Services;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authorization;
+using PatiliDostumVet.Mcp;
+
 // Ondalik sayilar her bilgisayarda nokta ile calissin
 System.Globalization.CultureInfo.DefaultThreadCurrentCulture = new System.Globalization.CultureInfo("en-US");
 
@@ -43,6 +47,13 @@ builder.Services.ConfigureApplicationCookie(ayar =>
     ayar.AccessDeniedPath = "/Hesap/Yetkisiz";
 });
 
+builder.Services.AddScoped<ApiAnahtariServisi>();
+builder.Services.AddAuthentication()
+    .AddScheme<AuthenticationSchemeOptions, ApiAnahtariDogrulama>(ApiAnahtariDogrulama.Sema, null);
+builder.Services.AddMcpServer()
+    .WithHttpTransport(ayar => ayar.Stateless = true)
+    .WithTools<HayvanAraclari>();
+
 var app = builder.Build();
 
 // Uygulama acilirken roller, admin ve ornek veriler hazirlansin
@@ -76,5 +87,8 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
+
+app.MapMcp("/mcp").RequireAuthorization(
+    new AuthorizeAttribute { AuthenticationSchemes = ApiAnahtariDogrulama.Sema });
 
 app.Run();

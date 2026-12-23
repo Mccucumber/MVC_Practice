@@ -49,12 +49,13 @@ public class AsiServisi
         return null;
     }
 
-    public async Task Ekle(int hayvanId, AsiKaydi form)
+    public async Task<AsiKaydi> Ekle(int hayvanId, AsiKaydi form)
     {
         var asi = new AsiKaydi { EvcilHayvanId = hayvanId };
         Aktar(form, asi);
         _db.AsiKayitlari.Add(asi);
         await _db.SaveChangesAsync();
+        return asi;
     }
 
     public async Task Guncelle(AsiKaydi kayit, AsiKaydi form)

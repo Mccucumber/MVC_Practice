@@ -1,0 +1,47 @@
+@model List<ApiAnahtari>
+@{
+    ViewData["Title"] = "API Anahtarım";
+}
+
+<h2>API Anahtarım</h2>
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+@if (TempData["YeniAnahtar"] != null)
+{
+    <div class="alert alert-success">
+        Anahtar bir daha gösterilmeyecek, şimdi kopyala:<br />
+        <code class="text-break">@TempData["YeniAnahtar"]</code>
+    </div>
+}
+
+<form asp-action="Uret" method="post" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <input type="text" name="ad" class="form-control" placeholder="Anahtar adı" maxlength="100" required />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-success">Anahtar Üret</button>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <tr><th>Ad</th><th>Oluşturma</th><th>Durum</th><th></th></tr>
+    @foreach (var a in Model)
+    {
+        <tr>
+            <td>@a.Ad</td>
+            <td>@a.OlusturmaZamani.ToString("dd.MM.yyyy HH:mm")</td>
+            <td>@(a.Iptal ? "İptal" : "Aktif")</td>
+            <td>
+                @if (!a.Iptal)
+                {
+                    <form asp-action="Iptal" asp-route-id="@a.Id" method="post"
+                          onsubmit="return confirm('İptal edilsin mi?');">
+                        <button type="submit" class="btn btn-sm btn-danger">İptal Et</button>
+                    </form>
+                }
+            </td>
+        </tr>
+    }
+</table>
